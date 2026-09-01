@@ -1,0 +1,30 @@
+[package]
+name = "obbtracter"
+version = "0.0.1"
+description = "OBB, APK and zip archive explorer and extractor"
+authors = ["Shaun Lim"]
+edition = "2024"
+rust-version = "1.93"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "obbtracter_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+obb-assets = { path = "../crates/obb-assets" }
+tauri-plugin-dialog = "2"
+percent-encoding = "2"
+
+
